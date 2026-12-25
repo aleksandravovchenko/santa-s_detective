@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santa's Detective: The Missing Santa Mystery</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Kid-Friendly Festive Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --red-dark: #b71c1c;
+      --red-main: #c62828;
+      --red-bright: #e53935;
+      --cream: #fffafa;
+      --gold: #f59e0b;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(229, 57, 53, 0.14), transparent 34%),
+        radial-gradient(circle at 88% 15%, rgba(245, 158, 11, 0.12), transparent 30%),
+        repeating-linear-gradient(
+          -45deg,
+          #fffafa,
+          #fffafa 18px,
+          #ffebee 18px,
+          #ffebee 36px
+        );
+      color: #4a1010;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Candy-cane striped border */
+    .candy-border {
+      border: 6px solid transparent;
+      background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        repeating-linear-gradient(
+          -45deg,
+          #c62828 0px,
+          #c62828 12px,
+          #ffffff 12px,
+          #ffffff 24px
+        ) border-box;
+      box-shadow: 0 12px 30px rgba(183, 28, 28, 0.18);
+    }
+
+    .candy-stripe-bar {
+      height: 10px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #c62828 0px,
+        #c62828 14px,
+        #ffffff 14px,
+        #ffffff 28px
+      );
+    }
+
+    /* Falling Snowflakes */
+    .snowflake {
+      position: fixed;
+      top: -40px;
+      color: #ffffff;
+      text-shadow: 0 0 6px rgba(198, 40, 40, 0.35);
+      user-select: none;
+      pointer-events: none;
+      z-index: 5;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-40px) rotate(0deg); opacity: 0.95; }
+      100% { transform: translateY(108vh) rotate(360deg); opacity: 0.35; }
+    }
+
+    /* Floating decorative stickers */
+    .float-sticker {
+      animation: floaty 3.6s ease-in-out infinite;
+    }
+    .float-sticker-delay {
+      animation: floaty 4.2s ease-in-out infinite;
+      animation-delay: 1s;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    /* Confetti celebration burst */
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confettiFall 3s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg) scale(0.7); opacity: 0; }
+    }
+
+    /* Flip card effect for Warm-up */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Reading vocab highlight */
+    .vocab-word {
+      color: #c62828;
+      font-weight: 800;
+      background: #ffebee;
+      padding: 1px 6px;
+      border-radius: 8px;
+      border-bottom: 2px dashed #e53935;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .vocab-word:hover {
+      background: #c62828;
+      color: #ffffff;
+    }
+
+    /* Stage visibility fade */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .stage-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sticker button pop */
+    .btn-festive {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-festive:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(198, 40, 40, 0.28);
+    }
+    .btn-festive:active {
+      transform: translateY(0px);
+    }
+
+    /* Print Certificate */
+    @media print {
+      body * { visibility: hidden; }
+      #certificatePrintArea, #certificatePrintArea * { visibility: visible; }
+      #certificatePrintArea {
+        position: fixed;
+        inset: 0;
+        background: white;
+        padding: 40px;
+      }
+    }
+
+    /* Hide scrollbars cleanly on stepper */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+  <!-- Animated Snowflakes Layer -->
+  <div id="snowContainer" aria-hidden="true"></div>
+
+  <!-- Floating Toast Feedback (never uses alert()) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl shadow-2xl border-2 border-white font-display text-base md:text-lg text-white bg-red-700 flex items-center gap-2 max-w-[92vw]">
+    <span id="toastIcon">🎄</span>
+    <span id="toastText">Great job, Detective!</span>
+  </div>
+
+  <!-- Vocab Popup Tooltip Modal -->
+  <div id="vocabModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="candy-border rounded-3xl max-w-sm w-full p-6 text-center relative">
+      <button onclick="closeVocabModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-red-100 text-red-700 font-bold hover:bg-red-200">✕</button>
+      <div id="vocabModalEmoji" class="text-6xl mb-2">🔍</div>
+      <h3 id="vocabModalWord" class="text-3xl font-display font-bold text-red-700 capitalize">clue</h3>
+      <p id="vocabModalIpa" class="text-sm text-amber-600 font-bold mb-3">/kluː/</p>
+      <p id="vocabModalDef" class="text-gray-700 font-semibold mb-3 bg-red-50 rounded-xl p-3"></p>
+      <p id="vocabModalEx" class="text-sm italic text-red-800"></p>
+    </div>
+  </div>
+
+  <!-- Sticky Top Header & Navigation Stepper -->
+  <header class="sticky top-0 z-40 bg-red-700 text-white shadow-xl">
+    <div class="candy-stripe-bar"></div>
+    <div class="max-w-6xl mx-auto px-3 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="text-3xl float-sticker">🎅</span>
+        <div>
+          <h1 class="text-lg sm:text-2xl font-display font-bold leading-tight tracking-wide">
+            Santa's Detective
+          </h1>
+          <p class="text-[11px] sm:text-xs text-red-100 font-semibold">
+            A1+ Christmas Mystery Lesson ❄️ The Missing Santa
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Detective Badge Score -->
+      <div class="flex items-center gap-2 bg-white text-red-700 px-3.5 py-1.5 rounded-full shadow-md border-2 border-amber-400">
+        <span class="text-xl">🏅</span>
+        <div class="leading-none">
+          <div class="text-[10px] uppercase font-extrabold text-amber-600">Detective Score</div>
+          <div class="font-display font-bold text-lg"><span id="scoreDisplay">0</span> <span class="text-xs font-semibold text-red-500">pts</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9-Stage Progress Stepper -->
+    <nav class="bg-red-800/95 border-t border-red-600">
+      <div id="stepper" class="max-w-6xl mx-auto px-2 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <!-- Populated by JS -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-6 space-y-6">
+
+    <!-- ==================== STAGE 1: WARM-UP ==================== -->
+    <section id="stage-1" class="stage-panel active">
+      <div class="candy-border rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="inline-block bg-red-100 text-red-700 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Stage 1 of 9</span>
+            <h2 class="text-2xl sm:text-4xl font-display font-bold text-red-700 mt-1">⛄ Snowball Warm-up!</h2>
+          </div>
+          <div class="text-4xl float-sticker-delay">❄️🎁🎄</div>
+        </div>
+        <p class="text-gray-700 font-semibold mb-6">
+          Tap each snowy card to flip it and answer the Christmas question with your teacher or partner!
+        </p>
+
+        <!-- Flip Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="flip-card h-44" onclick="flipCard(this, 'warmup_1')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-gradient-to-br from-red-600 to-red-700 text-white p-4 flex flex-col items-center justify-center shadow-lg border-2 border-white">
+                <span class="text-5xl mb-2">🎁</span>
+                <span class="font-display font-bold text-lg">Card 1</span>
+                <span class="text-xs text-red-100">Tap to open!</span>
+              </div>
+              <div class="flip-card-back bg-white border-4 border-red-500 p-4 flex flex-col items-center justify-center text-center shadow-lg">
+                <span class="text-3xl mb-1">✨</span>
+                <p class="font-display font-bold text-red-700 text-base">What is your favorite Christmas gift?</p>
+                <span class="text-xs text-gray-500 mt-2">Say: "My favorite gift is..."</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card h-44" onclick="flipCard(this, 'warmup_2')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-gradient-to-br from-red-500 to-red-700 text-white p-4 flex flex-col items-center justify-center shadow-lg border-2 border-white">
+                <span class="text-5xl mb-2">⛄</span>
+                <span class="font-display font-bold text-lg">Card 2</span>
+                <span class="text-xs text-red-100">Tap to open!</span>
+              </div>
+              <div class="flip-card-back bg-white border-4 border-red-500 p-4 flex flex-col items-center justify-center text-center shadow-lg">
+                <span class="text-3xl mb-1">🥕</span>
+                <p class="font-display font-bold text-red-700 text-base">Do you like building a snowman?</p>
+                <span class="text-xs text-gray-500 mt-2">Say: "Yes, I do!" / "No, I don't!"</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card h-44" onclick="flipCard(this, 'warmup_3')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-gradient-to-br from-red-600 to-red-800 text-white p-4 flex flex-col items-center justify-center shadow-lg border-2 border-white">
+                <span class="text-5xl mb-2">🏠</span>
+                <span class="font-display font-bold text-lg">Card 3</span>
+                <span class="text-xs text-red-100">Tap to open!</span>
+              </div>
+              <div class="flip-card-back bg-white border-4 border-red-500 p-4 flex flex-col items-center justify-center text-center shadow-lg">
+                <span class="text-3xl mb-1">🧭</span>
+                <p class="font-display font-bold text-red-700 text-base">Where does Santa live?</p>
+                <span class="text-xs text-gray-500 mt-2">Hint: Very cold and snowy!</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card h-44" onclick="flipCard(this, 'warmup_4')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-gradient-to-br from-amber-500 to-red-600 text-white p-4 flex flex-col items-center justify-center shadow-lg border-2 border-white">
+                <span class="text-5xl mb-2">🍪</span>
+                <span class="font-display font-bold text-lg">Card 4</span>
+                <span class="text-xs text-amber-100">Tap to open!</span>
+              </div>
+              <div class="flip-card-back bg-white border-4 border-amber-400 p-4 flex flex-col items-center justify-center text-center shadow-lg">
+                <span class="text-3xl mb-1">🥛</span>
+                <p class="font-display font-bold text-red-700 text-base">What food does Santa love to eat?</p>
+                <span class="text-xs text-gray-500 mt-2">Say: "Santa loves..."</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Emoji Riddle -->
+        <div class="bg-red-50 border-2 border-dashed border-red-300 rounded-2xl p-5">
+          <h3 class="font-display font-bold text-xl text-red-700 mb-3">🕵️ Mini Game: Who Is It? (Tap the correct sticker!)</h3>
+          <div id="riddleContainer" class="space-y-4"></div>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button onclick="goToStage(2)" class="btn-festive bg-red-600 hover:bg-red-700 text-white font-display font-bold px-6 py-3 rounded-2xl text-lg flex items-center gap-2">
+            Next: Breaking News! 🚨
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: LEAD-IN ==================== -->
+    <section id="stage-2" class="stage-panel">
+      <div class="candy-border rounded-3xl p-5 sm:p-8">
+        <span class="inline-block bg-red-100 text-red-700 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Stage 2 of 9</span>
+        <h2 class="text-2xl sm:text-4xl font-display font-bold text-red-700 mt-1 mb-4">🚨 Oh No! Emergency at the North Pole!</h2>
+
+        <!-- Breaking News Newspaper Card -->
+        <div class="bg-white border-4 border-red-700 rounded-2xl overflow-hidden shadow-xl mb-6">
+          <div class="bg-red-700 text-white px-4 py-2 flex items-center justify-between font-display">
+            <span class="tracking-widest font-bold text-sm sm:text-base">⚡ BREAKING NEWS • NORTH POLE TIMES</span>
+            <span class="text-xs bg-amber-400 text-red-900 font-extrabold px-2 py-0.5 rounded-full">TOP SECRET</span>
+          </div>
+          <div class="p-5 sm:p-7 flex flex-col md:flex-row gap-6 items-center">
+            <div class="w-full md:w-1/3 bg-red-50 rounded-2xl border-2 border-red-200 p-6 text-center">
+              <div class="text-7xl mb-2 float-sticker">🧝</div>
+              <div class="font-display font-bold text-red-700">Elf Buddy</div>
+              <div class="text-xs text-gray-500">Head Toy Maker</div>
+              <div class="mt-3 text-3xl">❓🎅❓</div>
+            </div>
+            <div class="w-full md:w-2/3 space-y-3">
+              <h3 class="font-display font-bold text-2xl text-red-800">Dear Junior Detective,</h3>
+              <p class="text-gray-800 text-lg leading-relaxed font-semibold">
+                Help! Tonight is Christmas Eve, and <span class="text-red-600 font-extrabold">Santa is gone!</span>
+                His boots are by the door, his tea is still warm, and there are weird footprints in the snow!
+              </p>
+              <p class="text-gray-800 text-lg leading-relaxed font-semibold">
+                Can you be our <span class="bg-amber-200 px-2 py-0.5 rounded-lg font-bold">North Pole Detective</span> and help us find Santa before midnight?
+              </p>
+              <div class="pt-2 flex items-center gap-2 font-display text-red-700 font-bold">
+                <span>— Elf Buddy</span> <span class="text-2xl">🎄</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prediction Checkboxes -->
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5">
+          <h3 class="font-display font-bold text-xl text-red-700 mb-2">🤔 What do you think happened to Santa?</h3>
+          <p class="text-sm text-gray-600 mb-4 font-semibold">Check 1 or more predictions to unlock your Detective Badge!</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="leadInPredictions">
+            <label class="flex items-center gap-3 bg-white p-3.5 rounded-xl border-2 border-red-200 cursor-pointer hover:border-red-500 transition">
+              <input type="checkbox" onchange="completeLeadIn()" class="w-5 h-5 accent-red-600" />
+              <span class="font-bold text-gray-800">😴 He is sleeping in the sleigh.</span>
+            </label>
+            <label class="flex items-center gap-3 bg-white p-3.5 rounded-xl border-2 border-red-200 cursor-pointer hover:border-red-500 transition">
+              <input type="checkbox" onchange="completeLeadIn()" class="w-5 h-5 accent-red-600" />
+              <span class="font-bold text-gray-800">🍪 He went to eat giant cookies!</span>
+            </label>
+            <label class="flex items-center gap-3 bg-white p-3.5 rounded-xl border-2 border-red-200 cursor-pointer hover:border-red-500 transition">
+              <input type="checkbox" onchange="completeLeadIn()" class="w-5 h-5 accent-red-600" />
+              <span class="font-bold text-gray-800">🦌 He is playing with the reindeer.</span>
+            </label>
+            <label class="flex items-center gap-3 bg-white p-3.5 rounded-xl border-2 border-red-200 cursor-pointer hover:border-red-500 transition">
+              <input type="checkbox" onchange="completeLeadIn()" class="w-5 h-5 accent-red-600" />
+              <span class="font-bold text-gray-800">🏠 He got stuck on the snowy roof!</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-between">
+          <button onclick="goToStage(1)" class="btn-festive bg-gray-200 hover:bg-gray-300 text-gray-800 font-display font-bold px-5 py-3 rounded-2xl">⬅ Back</button>
+          <button onclick="goToStage(3)" class="btn-festive bg-red-600 hover:bg-red-700 text-white font-display font-bold px-6 py-3 rounded-2xl text-lg">Next: Detective Words 🔍</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: VOCABULARY ==================== -->
+    <section id="stage-3" class="stage-panel">
+      <div class="candy-border rounded-3xl p-5 sm:p-8">
+        <span class="inline-block bg-red-100 text-red-700 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Stage 3 of 9</span>
+        <h2 class="text-2xl sm:text-4xl font-display font-bold text-red-700 mt-1 mb-2">🔍 Detective Vocabulary</h2>
+        <p class="text-gray-700 font-semibold mb-6">Learn these 8 special words. They will help you solve Santa's mystery!</p>
+
+        <!-- 8 Vocabulary Cards -->
+        <div id="vocabGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8"></div>
+
+        <!-- Controlled Practice: Matching -->
+        <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-5 mb-6">
+          <h3 class="font-display font-bold text-xl text-red-700 mb-1">🎯 Practice 1: Match the Word!</h3>
+          <p class="text-sm text-gray-600 mb-4 font-semibold">Choose the correct word for each clue.</p>
+          <div id="vocabMatchList" class="space-y-3"></div>
+          <button onclick="checkVocabMatch()" class="btn-festive mt-4 bg-red-600 hover:bg-red-700 text-white font-display font-bold px-6 py-2.5 rounded-xl">Check Matches ✓</button>
+        </div>
+
+        <!-- Semi-Controlled Practice: Fill in the blanks -->
+        <div class="bg-white border-2 border-amber-300 rounded-2xl p-5">
+          <h3 class="font-display font-bold text-xl text-red-700 mb-1">✍️ Practice 2: Fill in the Blanks!</h3>
+          <p class="text-sm text-gray-600 mb-3 font-semibold">Tap a word from the word bank, then tap a blank box!</p>
+
+          <!-- Word Bank -->
+          <div id="vocabWordBank" class="flex flex-wrap gap-2 mb-4 p-3 bg-amber-50 rounded-xl border border-amber-200"></div>
+          <div id="vocabFillSentences" class="space-y-3 text-base sm:text-lg font-semibold text-gray-800"></div>
+          <div class="flex flex-wrap gap-3 mt-4">
+            <button onclick="checkVocabFill()" class="btn-festive bg-red-600 hover:bg-red-700 text-white font-display font-bold px-6 py-2.5 rounded-xl">Check Answers ✓</button>
+            <button onclick="resetVocabFill()" class="btn-festive bg-gray-200 hover:bg-gray-300 text-gray-800 font-display font-bold px-5 py-2.5 rounded-xl">Reset</button>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-between">
+          <button onclick="goToStage(2)" class="btn-festive bg-gray-200 hover:bg-gray-300 text-gray-800 font-display font-bold px-5 py-3 rounded-2xl">⬅ Back</button>
+          <button onclick="goToStage(4)" class="btn-festive bg-red-600 hover:bg-red-700 text-white font-display font-bold px-6 py-3 rounded-2xl text-lg">Next: Detective Prep 👀</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: PRE-READING ==================== -->
+    <section id="stage-4" class="stage-panel">
+      <div class="candy-border rounded-3xl p-5 sm:p-8">
+        <span class="inline-block bg-red-100 text-red-700 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Stage 4 of 9</span>
+        <h2 class="text-2xl sm:text-4xl font-display font-bold text-red-700 mt-1 mb-2">👀 Detective Prep (Before Reading)</h2>
+        <p class="text-gray-700 font-semibold mb-6">Look at the mystery scene clues below and guess: <strong>TRUE</strong> or <strong>FALSE</strong>?</p>
+
+        <div class="grid grid-cols-3 gap-3 mb-6 text-center">
+          <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-4">
+            <div class="text-4xl sm:text-5xl mb-1">👣</div>
+            <div class="font-display font-bold text-red-700 text-sm">Big Boots in Snow</div>
+          </div>
+          <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-4">
+            <div class="text-4xl sm:text-5xl mb-1">🧱</div>
+            <div class="font-display font-bold text-red-700 text-sm">The Chimney</div>
+          </div>
+          <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-4">
+            <div class="text-4xl sm:text-5xl mb-1">🛷</div>
+            <div class="font-display font-bold text-red-700 text-sm">Empty Sleigh</div>
+          </div>
+        </div>
+
+        <div id="preReadingList" class="space-y-3"></div>
+
+        <div class="mt-6 flex justify-between">
+          <button onclick="goToStage(3)" class="btn-festive bg-gray-200 hover:bg-gray-300 text-gray-800 font-display font-bold px-5 py-3 rounded-2xl">⬅ Back</button>
+          <button onclick="goToStage(5)" class="btn-festive bg-red-600 hover:bg-red-700 text-white font-display font-bold px-6 py-3 rounded-2xl text-lg">Next: Read the Story! 📖</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5: READING ==================== -->
+    <section id="stage-5" class="stage-panel">
+      <div class="candy-border rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="inline-block bg-red-100 text-red-700 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Stage 5 of 9</span>
+            <h2 class="text-2xl sm:text-4xl font-display font-bold text-red-700 mt-1">📖 The Case of the Missing Santa</h2>
+          </div>
+          <span class="bg-amber-100 text-amber-800 font-bold text-xs px-3 py-1.5 rounded-full border border-amber-300">
+            💡 Tap red words to see meanings!
+          </span>
+        </div>
+
+        <article class="bg-white border-2 border-red-200 rounded-2xl p-5 sm:p-8 space-y-4 text-lg leading-relaxed text-gray-800 shadow-inner">
+          <p>
+            It was a snowy Christmas Eve at the North Pole. Suddenly, a little
+            <span class="vocab-word" onclick="showVocab('elf')">elf</span> named Buddy ran into the room.
+            "Help! Santa is <span class="vocab-word" onclick="showVocab('missing')">missing</span>!" he shouted.
+          </p>
+          <p>
+            "Don't worry!" said Maya. She put on her warm red hat because she was the best kid
+            <span class="vocab-word" onclick="showVocab('detective')">detective</span> in town.
+            She picked up her shiny <span class="vocab-word" onclick="showVocab('magnifying glass')">magnifying glass</span> and went outside.
+          </p>
+          <p>
+            First, Maya looked at Santa's big red <span class="vocab-word" onclick="showVocab('sleigh')">sleigh</span>.
+            The toys were ready, and Rudolph was waiting. "Look! A <span class="vocab-word" onclick="showVocab('clue')">clue</span>!" Maya said.
+            There was a red mitten on the seat.
+          </p>
+          <p>
+            Next, Maya looked down at the white snow. She saw a huge boot
+            <span class="vocab-word" onclick="showVocab('footprint')">footprint</span> going straight to the house wall!
+            She followed the tracks up the ladder to the roof and looked near the brick
+            <span class="vocab-word" onclick="showVocab('chimney')">chimney</span>.
+          </p>
+          <p class="bg-red-50 p-4 rounded-xl border-l-4 border-red-600 font-bold text-red-900">
+            "Ho! Ho! Ho! I dropped my cookie jar down the chimney!" a jolly voice laughed.
+            It was Santa! Maya helped him climb out safely. Christmas was saved! 🎄🎅
+          </p>
+        </article>
+
+        <div class="mt-4 flex items-center justify-between bg-amber-50 p-3 rounded-xl border border-amber-200">
+          <span class="text-sm font-bold text-amber-800">Finished reading the whole story?</span>
+          <button onclick="markReadingDone()" class="btn-festive bg-amber-500 hover:bg-amber-600 text-white font-display font-bold px-4 py-2 rounded-xl text-sm">
+            ⭐ I Read It! (+20 pts)
+          </button>
+        </div>
+
+        <div class="mt-6 flex justify-between">
+          <button onclick="goToStage(4)" class="btn-festive bg-gray-200 hover:bg-gray-300 text-gray-800 font-display font-bold px-5 py-3 rounded-2xl">⬅ Back</button>
+          <button onclick="goToStage(6)" class="btn-festive bg-red-600 hover:bg-red-700 text-white font-display font-bold px-6 py-3 rounded-2xl text-lg">Next: Case Check ✅</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 6: POST-READING ==================== -->
+    <section id="stage-6" class="stage-panel">
+      <div class="candy-border rounded-3xl p-5 sm:p-8">
+        <span class="inline-block bg-red-100 text-red-700 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Stage 6 of 9</span>
+        <h2 class="text-2xl sm:text-4xl font-display font-bold text-red-700 mt-1 mb-4">✅ Case Check (Post-Reading)</h2>
+
+        <!-- Multiple Choice -->
+        <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-5 mb-6">
+          <h3 class="font-display font-bold text-xl text-red-700 mb-3">1. Choose the correct answer!</h3>
+          <div id="postReadingMCQ" class="space-y-4"></div>
+        </div>
+
+        <!-- Order the Events -->
+        <div class="bg-white border-2 border-amber-300 rounded-2xl p-5">
+          <h3 class="font-display font-bold text-xl text-red-700 mb-1">2. Put the Story in Order (1 to 4)!</h3>
+          <p class="text-sm text-gray-600 mb-4 font-semibold">Tap the events in the correct order from first to last.</p>
+          <div id="orderEventsList" class="space-y-2.5"></div>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button onclick="checkOrderEvents()" class="btn-festive bg-red-600 hover:bg-red-700 text-white font-display font-bold px-6 py-2.5 rounded-xl">Check Order ✓</button>
+            <button onclick="resetOrderEvents()" class="btn-festive bg-gray-200 hover:bg-gray-300 text-gray-800 font-display font-bold px-5 py-2.5 rounded-xl">Reset Order</button>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-between">
+          <button onclick="goToStage(5)" class="btn-festive bg-gray-200 hover:bg-gray-300 text-gray-800 font-display font-bold px-5 py-3 rounded-2xl">⬅ Back</button>
+          <button onclick="goToStage(7)" class="btn-festive bg-red-600 hover:bg-red-700 text-white font-display font-bold px-6 py-3 rounded-2xl text-lg">Next: Grammar Poster 🧩</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 7: GRAMMAR ==================== -->
+    <section id="stage-7" class="stage-panel">
+      <div class="candy-border rounded-3xl p-5 sm:p-8">
+        <span class="inline-block bg-red-100 text-red-700 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Stage 7 of 9</span>
+        <h2 class="text-2xl sm:text-4xl font-display font-bold text-red-700 mt-1 mb-4">🧩 Grammar: Question Words</h2>
+
+        <!-- Framed Picture Plate Visual Poster -->
+        <div class="bg-gradient-to-br from-red-700 via-red-600 to-red-800 p-2 rounded-3xl shadow-2xl mb-8">
+          <div class="bg-[#fffafa] rounded-2xl p-5 sm:p-6 border-4 border-amber-400">
+            <div class="text-center mb-5">
+              <div class="inline-flex items-center gap-2 bg-red-100 text-red-700 px-4 py-1 rounded-full font-display font-bold text-sm mb-1">
+                🎅 DETECTIVE'S PICTURE PLATE ❄️
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-display font-bold text-red-700">The 6 Magic Question Words!</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="bg-red-50 border-2 border-red-300 rounded-2xl p-4 text-center">
+                <div class="text-4xl mb-1">🧑‍🎄</div>
+                <span class="inline-block bg-red-600 text-white font-display font-bold text-xl px-4 py-0.5 rounded-full">WHO</span>
+                <p class="font-extrabold text-red-800 mt-2">Ask about a PERSON</p>
+                <p class="text-sm text-gray-600 italic mt-1">"<strong>Who</strong> is missing?" → Santa!</p>
+              </div>
+              <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-center">
+                <div class="text-4xl mb-1">🎁</div>
+                <span class="inline-block bg-amber-500 text-white font-display font-bold text-xl px-4 py-0.5 rounded-full">WHAT</span>
+                <p class="font-extrabold text-amber-800 mt-2">Ask about a THING</p>
+                <p class="text-sm text-gray-600 italic mt-1">"<strong>What</strong> is on the sleigh?" → A mitten!</p>
+              </div>
+              <div class="bg-red-50 border-2 border-red-300 rounded-2xl p-4 text-center">
+                <div class="text-4xl mb-1">🗺️</div>
+                <span class="inline-block bg-red-700 text-white font-display font-bold text-xl px-4 py-0.5 rounded-full">WHERE</span>
+                <p class="font-extrabold text-red-800 mt-2">Ask about a PLACE</p>
+                <p class="text-sm text-gray-600 italic mt-1">"<strong>Where</strong> is Santa?" → In the chimney!</p>
+              </div>
+              <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-center">
+                <div class="text-4xl mb-1">⏰</div>
+                <span class="inline-block bg-amber-600 text-white font-display font-bold text-xl px-4 py-0.5 rounded-full">WHEN</span>
+                <p class="font-extrabold text-amber-800 mt-2">Ask about a TIME</p>
+                <p class="text-sm text-gray-600 italic mt-1">"<strong>When</strong> is Christmas?" → Dec 25th!</p>
+              </div>
+              <div class="bg-red-50 border-2 border-red-300 rounded-2xl p-4 text-center">
+                <div class="text-4xl mb-1">❓</div>
+                <span class="inline-block bg-red-500 text-white font-display font-bold text-xl px-4 py-0.5 rounded-full">WHY</span>
+                <p class="font-extrabold text-red-800 mt-2">Ask for a REASON</p>
+                <p class="text-sm text-gray-600 italic mt-1">"<strong>Why</strong> is Buddy sad?" → Because Santa is gone!</p>
+              </div>
+              <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-center">
+                <div class="text-4xl mb-1">🛠️</div>
+                <span class="inline-block bg-red-800 text-white font-display font-bold text-xl px-4 py-0.5 rounded-full">HOW</span>
+                <p class="font-extrabold text-red-900 mt-2">Ask about the WAY / FEELING</p>
+                <p class="text-sm text-gray-600 italic mt-1">"<strong>How</strong> is Rudolph?" → Very excited!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grammar Task 1: Easy Dropdown -->
+        <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-5 mb-6">
+          <h3 class="font-display font-bold text-xl text-red-700 mb-3">Task 1 (Easy): Choose the Question Word!</h3>
+          <div id="grammarTask1" class="space-y-3"></div>
+          <button onclick="checkGrammarTask1()" class="btn-festive mt-4 bg-red-600 hover:bg-red-700 text-white font-display font-bold px-6 py-2.5 rounded-xl">Check Task 1 ✓</button>
+        </div>
+
+        <!-- Grammar Task 2: Easy Click-to-Insert -->
+        <div class="bg-white border-2 border-amber-300 rounded-2xl p-5 mb-6">
+          <h3 class="font-display font-bold text-xl text-red-700 mb-1">Task 2 (Easy): Tap a Word to Complete the Question!</h3>
+          <div id="grammarTask2" class="space-y-3 mt-3"></div>
+        </div>
+
+        <!-- Grammar Task 3: Context Story -->
+        <div class="bg-red-50 border-4 border-red-600 rounded-2xl p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-3xl">🦌</span>
+            <h3 class="font-display font-bold text-xl text-red-700">Task 3 (Story): Interviewing Rudolph the Reindeer!</h3>
+          </div>
+          <p class="text-sm text-gray-700 font-semibold mb-4">Choose the best question word for each line in the detective interview:</p>
+          <div id="grammarStory" class="bg-white p-5 rounded-xl space-y-4 text-base sm:text-lg leading-relaxed font-semibold text-gray-800 border border-red-200"></div>
+          <button onclick="checkGrammarStory()" class="btn-festive mt-4 bg-red-600 hover:bg-red-700 text-white font-display font-bold px-6 py-2.5 rounded-xl">Check Interview ✓</button>
+        </div>
+
+        <div class="mt-6 flex justify-between">
+          <button onclick="goToStage(6)" class="btn-festive bg-gray-200 hover:bg-gray-300 text-gray-800 font-display font-bold px-5 py-3 rounded-2xl">⬅ Back</button>
+          <button onclick="goToStage(8)" class="btn-festive bg-red-600 hover:bg-red-700 text-white font-display font-bold px-6 py-3 rounded-2xl text-lg">Next: Online Detective Game! 🎮</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 8: INTERACTIVE DETECTIVE GAME ==================== -->
+    <section id="stage-8" class="stage-panel">
+      <div class="candy-border rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="inline-block bg-amber-100 text-amber-800 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Stage 8 of 9 • Interactive HQ</span>
+            <h2 class="text-2xl sm:text-4xl font-display font-bold text-red-700 mt-1">🎮 North Pole Detective HQ</h2>
+          </div>
+          <div class="bg-red-700 text-white px-4 py-1.5 rounded-full font-display font-bold text-sm">
+            Clues Found: <span id="clueCount">0</span> / 3
+          </div>
+        </div>
+
+        <!-- Room Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 mb-5">
+          <button onclick="switchGameTab('workshop')" id="tab-workshop" class="game-tab btn-festive bg-red-600 text-white px-4 py-2 rounded-xl font-display font-bold text-sm">🎁 Workshop</button>
+          <button onclick="switchGameTab('stable')" id="tab-stable" class="game-tab btn-festive bg-white border-2 border-red-300 text-red-700 px-4 py-2 rounded-xl font-display font-bold text-sm">🦌 Stable</button>
+          <button onclick="switchGameTab('roof')" id="tab-roof" class="game-tab btn-festive bg-white border-2 border-red-300 text-red-700 px-4 py-2 rounded-xl font-display font-bold text-sm">❄️ Snowy Roof</button>
+          <button onclick="switchGameTab('suspects')" id="tab-suspects" class="game-tab btn-festive bg-white border-2 border-amber-400 text-amber-700 px-4 py-2 rounded-xl font-display font-bold text-sm">🕵️ Suspects</button>
+          <button onclick="switchGameTab('decoder')" id="tab-decoder" class="game-tab btn-festive bg-white border-2 border-amber-400 text-amber-700 px-4 py-2 rounded-xl font-display font-bold text-sm">🔐 Secret Lockbox</button>
+          <button onclick="switchGameTab('solve')" id="tab-solve" class="game-tab btn-festive bg-amber-500 text-white px-4 py-2 rounded-xl font-display font-bold text-sm">🏆 Solve Case!</button>
+        </div>
+
+        <!-- Evidence Inventory Bar -->
+        <div class="bg-red-50 border-2 border-dashed border-red-300 rounded-2xl p-3 mb-5 flex flex-wrap items-center gap-3">
+          <span class="font-display font-bold text-red-700 text-sm">🎒 Evidence Bag:</span>
+          <div id="inventoryBar" class="flex flex-wrap gap-2 text-xs font-bold text-gray-500">
+            <span>(Search the 3 rooms to collect clues!)</span>
+          </div>
+        </div>
+
+        <!-- Game View Area -->
+        <div id="gameViewport" class="bg-white border-4 border-red-200 rounded-2xl p-5 min-h-[270px]"></div>
+
+        <!-- Printable Certificate (unlocked when solved) -->
+        <div id="certificateWrapper" class="hidden mt-6">
+          <div id="certificatePrintArea" class="bg-[#fffafa] border-[10px] border-double border-red-700 rounded-3xl p-6 sm:p-10 text-center shadow-2xl">
+            <div class="text-5xl mb-2">🎅 🏅 🎄</div>
+            <h3 class="text-3xl sm:text-4xl font-display font-bold text-red-700">Official Santa's Detective Certificate</h3>
+            <p class="text-gray-600 font-semibold mt-2">This certifies that our brilliant A1+ Detective</p>
+            <div class="my-4 max-w-sm mx-auto">
+              <input id="studentNameInput" type="text" placeholder="Type your name here!" class="w-full text-center text-2xl font-display font-bold text-red-800 border-b-4 border-amber-400 bg-transparent focus:outline-none py-1" />
+            </div>
+            <p class="text-gray-700 font-bold text-lg">Successfully found all clues, questioned suspects, and saved Christmas! ❄️</p>
+            <div class="mt-4 inline-block bg-red-100 text-red-800 px-4 py-1.5 rounded-full font-display font-bold">
+              Final Score: <span id="certScore">0</span> Detective Points
+            </div>
+            <div class="mt-5">
+              <button onclick="window.print()" class="btn-festive bg-red-600 hover:bg-red-700 text-white font-display font-bold px-6 py-2.5 rounded-xl">🖨️ Print Certificate</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-between">
+          <button onclick="goToStage(7)" class="btn-festive bg-gray-200 hover:bg-gray-300 text-gray-800 font-display font-bold px-5 py-3 rounded-2xl">⬅ Back</button>
+          <button onclick="goToStage(9)" class="btn-festive bg-red-600 hover:bg-red-700 text-white font-display font-bold px-6 py-3 rounded-2xl text-lg">Next: Wrap-up! 🎉</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 9: WRAP-UP ==================== -->
+    <section id="stage-9" class="stage-panel">
+      <div class="candy-border rounded-3xl p-6 sm:p-10 text-center">
+        <div class="text-6xl mb-2 float-sticker">🎉🎅🎄</div>
+        <span class="inline-block bg-red-100 text-red-700 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Stage 9 of 9</span>
+        <h2 class="text-3xl sm:text-5xl font-display font-bold text-red-700 mt-1 mb-2">Mission Complete!</h2>
+        <p class="text-lg text-gray-700 font-bold mb-6">
+          You finished the whole lesson with <span id="finalScoreText" class="text-red-600 text-2xl font-display">0</span> Detective Points!
+        </p>
+
+        <!-- Emoji Mood Rating -->
+        <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-5 max-w-xl mx-auto mb-6">
+          <h3 class="font-display font-bold text-xl text-red-700 mb-3">How do you feel about today's lesson?</h3>
+          <div class="flex justify-center gap-3 sm:gap-5">
+            <button onclick="selectMood(this, 'Awesome!')" class="mood-btn text-4xl sm:text-5xl p-3 rounded-2xl bg-white border-2 border-transparent hover:border-amber-400 transition">🤩</button>
+            <button onclick="selectMood(this, 'Happy!')" class="mood-btn text-4xl sm:text-5xl p-3 rounded-2xl bg-white border-2 border-transparent hover:border-amber-400 transition">😊</button>
+            <button onclick="selectMood(this, 'Good!')" class="mood-btn text-4xl sm:text-5xl p-3 rounded-2xl bg-white border-2 border-transparent hover:border-amber-400 transition">🙂</button>
+            <button onclick="selectMood(this, 'A bit tricky!')" class="mood-btn text-4xl sm:text-5xl p-3 rounded-2xl bg-white border-2 border-transparent hover:border-amber-400 transition">🤔</button>
+          </div>
+          <p id="moodResult" class="font-display font-bold text-amber-700 mt-3 h-6"></p>
+        </div>
+
+        <!-- Review Checklist -->
+        <div class="bg-white border-2 border-amber-300 rounded-2xl p-5 max-w-xl mx-auto text-left mb-6">
+          <h3 class="font-display font-bold text-xl text-red-700 mb-3 text-center">⭐ Today I Learned:</h3>
+          <ul class="space-y-2 font-bold text-gray-700">
+            <li><label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked class="w-4 h-4 accent-red-600" /> 8 new Detective & Christmas words</label></li>
+            <li><label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked class="w-4 h-4 accent-red-600" /> How to read a mystery story</label></li>
+            <li><label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked class="w-4 h-4 accent-red-600" /> Question words: Who, What, Where, When, Why, How</label></li>
+            <li><label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked class="w-4 h-4 accent-red-600" /> How to solve Santa's North Pole case!</label></li>
+          </ul>
+        </div>
+
+        <button onclick="restartLesson()" class="btn-festive bg-red-600 hover:bg-red-700 text-white font-display font-bold px-8 py-3.5 rounded-2xl text-xl">
+          🔄 Restart Lesson
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==================== GLOBAL STATE ====================
+    let score = 0;
+    const awarded = new Set();
+    let currentStage = 1;
+    const stages = [
+      { id: 1, label: '1. Warm-up', icon: '⛄' },
+      { id: 2, label: '2. Lead-in', icon: '🚨' },
+      { id: 3, label: '3. Vocab', icon: '🔍' },
+      { id: 4, label: '4. Pre-Read', icon: '👀' },
+      { id: 5, label: '5. Story', icon: '📖' },
+      { id: 6, label: '6. Case Check', icon: '✅' },
+      { id: 7, label: '7. Grammar', icon: '🧩' },
+      { id: 8, label: '8. Game HQ', icon: '🎮' },
+      { id: 9, label: '9. Wrap-up', icon: '🎉' }
+    ];
+
+    // Vocabulary Data
+    const vocabData = [
+      { word: 'clue', ipa: '/kluː/', emoji: '🧩', def: 'Something that helps you solve a mystery.', ex: 'The red mitten is a big clue!' },
+      { word: 'footprint', ipa: '/ˈfʊt.prɪnt/', emoji: '👣', def: 'A mark left by a foot or boot in the snow.', ex: 'I see a big footprint in the snow.' },
+      { word: 'detective', ipa: '/dɪˈtek.tɪv/', emoji: '🕵️', def: 'A person who solves mysteries and finds clues.', ex: 'Maya is a smart kid detective.' },
+      { word: 'magnifying glass', ipa: '/ˈmæɡ.nɪ.faɪ.ɪŋ ɡlɑːs/', emoji: '🔍', def: 'A special glass that makes small things look big.', ex: 'She uses a magnifying glass to look closer.' },
+      { word: 'sleigh', ipa: '/sleɪ/', emoji: '🛷', def: 'Santa’s flying snow car pulled by reindeer.', ex: 'The presents are on Santa’s sleigh.' },
+      { word: 'chimney', ipa: '/ˈtʃɪm.ni/', emoji: '🧱', def: 'A tall pipe on the roof for smoke (and Santa!).', ex: 'Santa climbs down the chimney.' },
+      { word: 'elf', ipa: '/elf/', emoji: '🧝', def: 'A small magical helper at the North Pole.', ex: 'Buddy is a friendly Christmas elf.' },
+      { word: 'missing', ipa: '/ˈmɪs.ɪŋ/', emoji: '❓', def: 'Lost or not in the place where it should be.', ex: 'Oh no! Santa is missing!' }
+    ];
+
+    // ==================== HELPER FUNCTIONS ====================
+    function addScore(points, key, message) {
+      if (key && awarded.has(key)) return;
+      if (key) awarded.add(key);
+      score += points;
+      document.getElementById('scoreDisplay').textContent = score;
+      document.getElementById('finalScoreText').textContent = score;
+      document.getElementById('certScore').textContent = score;
+      if (message) showToast(`${message} (+${points} pts)`, '⭐');
+    }
+
+    function showToast(text, icon = '🎄') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = text;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function launchConfetti() {
+      const colors = ['#c62828', '#e53935', '#f59e0b', '#ffffff', '#ffebee'];
+      for (let i = 0; i < 45; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDuration = (2 + Math.random() * 2) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4200);
+      }
+    }
+
+    function createSnowflakes() {
+      const container = document.getElementById('snowContainer');
+      const glyphs = ['❄️', '❅', '❆', '•'];
+      for (let i = 0; i < 24; i++) {
+        const s = document.createElement('div');
+        s.className = 'snowflake';
+        s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.fontSize = (12 + Math.random() * 18) + 'px';
+        s.style.animationDuration = (6 + Math.random() * 10) + 's';
+        s.style.animationDelay = (Math.random() * 8) + 's';
+        container.appendChild(s);
+      }
+    }
+
+    function renderStepper() {
+      const nav = document.getElementById('stepper');
+      nav.innerHTML = stages.map(s => `
+        <button onclick="goToStage(${s.id})" class="shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-display font-bold transition flex items-center gap-1 ${s.id === currentStage ? 'bg-white text-red-700 shadow-md scale-105' : 'bg-red-700/70 text-red-100 hover:bg-red-600'}">
+          <span>${s.icon}</span><span>${s.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function goToStage(num) {
+      currentStage = num;
+      document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`stage-${num}`).classList.add('active');
+      renderStepper();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== STAGE 1: WARM-UP ====================
+    function flipCard(el, key) {
+      el.classList.toggle('flipped');
+      addScore(5, key, 'Great speaking warm-up!');
+    }
+
+    function initRiddles() {
+      const riddles = [
+        { q: 'I have a red nose and I pull Santa’s sleigh!', options: ['🦌 Rudolph', '⛄ Frosty', '🍪 Cookie'], ans: 0 },
+        { q: 'I am made of snow and I have a carrot nose!', options: ['🧝 Elf', '⛄ Snowman', '🎁 Gift'], ans: 1 }
+      ];
+      const box = document.getElementById('riddleContainer');
+      box.innerHTML = riddles.map((r, ri) => `
+        <div class="bg-white p-4 rounded-xl border border-red-200">
+          <p class="font-bold text-gray-800 mb-2">${ri + 1}. "${r.q}"</p>
+          <div class="flex flex-wrap gap-2">
+            ${r.options.map((opt, oi) => `
+              <button onclick="checkRiddle(${ri}, ${oi}, ${r.ans}, this)" class="btn-festive bg-red-50 hover:bg-red-100 border-2 border-red-200 px-4 py-2 rounded-xl font-display font-bold text-red-800">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkRiddle(ri, oi, ans, btn) {
+      if (oi === ans) {
+        btn.classList.remove('bg-red-50', 'border-red-200');
+        btn.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+        addScore(10, `riddle_${ri}`, 'Correct guess!');
+      } else {
+        showToast('Try again, Detective!', '🤔');
+      }
+    }
+
+    // ==================== STAGE 2: LEAD-IN ====================
+    function completeLeadIn() {
+      addScore(10, 'lead_in_pred', 'Nice prediction!');
+    }
+
+    // ==================== STAGE 3: VOCABULARY ====================
+    function initVocab() {
+      document.getElementById('vocabGrid').innerHTML = vocabData.map(v => `
+        <div class="bg-white border-2 border-red-200 rounded-2xl p-4 text-center shadow-sm hover:border-red-500 transition">
+          <div class="text-5xl mb-1">${v.emoji}</div>
+          <h4 class="font-display font-bold text-xl text-red-700 capitalize">${v.word}</h4>
+          <p class="text-[11px] font-bold text-amber-600 mb-1">${v.ipa}</p>
+          <p class="text-xs text-gray-700 font-semibold mb-2">${v.def}</p>
+          <p class="text-xs bg-red-50 text-red-800 italic rounded-lg p-1.5">"${v.ex}"</p>
+        </div>
+      `).join('');
+
+      // Matching practice
+      const matchItems = [
+        { clue: 'A person who solves mysteries', ans: 'detective' },
+        { clue: 'A mark from a boot in the snow', ans: 'footprint' },
+        { clue: 'Santa’s flying snow car', ans: 'sleigh' },
+        { clue: 'A small magical helper at the North Pole', ans: 'elf' }
+      ];
+      document.getElementById('vocabMatchList').innerHTML = matchItems.map((m, i) => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-3 rounded-xl border border-red-200">
+          <span class="font-bold text-gray-800">${i + 1}. ${m.clue}</span>
+          <select id="match_${i}" data-ans="${m.ans}" class="border-2 border-red-300 rounded-lg px-3 py-1.5 font-bold text-red-700 bg-red-50">
+            <option value="">-- Choose word --</option>
+            ${vocabData.map(v => `<option value="${v.word}">${v.word}</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+
+      initVocabFill();
+    }
+
+    function checkVocabMatch() {
+      let correct = 0;
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`match_${i}`);
+        if (el.value === el.dataset.ans) {
+          correct++;
+          el.classList.add('border-green-500', 'bg-green-50');
+          el.classList.remove('border-red-300');
+        } else {
+          el.classList.remove('border-green-500', 'bg-green-50');
+        }
+      }
+      if (correct === 4) {
+        addScore(20, 'vocab_match', 'All 4 matches correct!');
+        launchConfetti();
+      } else {
+        showToast(`${correct}/4 correct! Keep trying!`, '🔍');
+      }
+    }
+
+    let selectedBankWord = null;
+    const fillSentences = [
+      { before: 'Use the', after: 'to see tiny tracks in the snow.', ans: 'magnifying glass' },
+      { before: 'Oh no! Santa’s favorite cookie jar is', after: '!', ans: 'missing' },
+      { before: 'The red mitten on the roof is a big', after: '.', ans: 'clue' },
+      { before: 'Santa climbs down the brick', after: '.', ans: 'chimney' }
+    ];
+
+    function initVocabFill() {
+      const words = ['magnifying glass', 'missing', 'clue', 'chimney'];
+      document.getElementById('vocabWordBank').innerHTML = words.map(w => `
+        <button onclick="pickBankWord(this, '${w}')" class="bank-btn px-3 py-1.5 rounded-xl bg-white border-2 border-amber-400 font-display font-bold text-red-700 hover:bg-amber-100">
+          ${w}
+        </button>
+      `).join('');
+      document.getElementById('vocabFillSentences').innerHTML = fillSentences.map((s, i) => `
+        <p>${i + 1}. ${s.before}
+          <button onclick="placeBankWord(${i})" id="blank_${i}" data-ans="${s.ans}" class="inline-block min-w-[120px] border-b-4 border-dashed border-red-400 bg-red-50 px-3 py-0.5 rounded-lg text-red-700 font-bold">
+            [ tap blank ]
+          </button>
+          ${s.after}
+        </p>
+      `).join('');
+    }
+
+    function pickBankWord(btn, word) {
+      selectedBankWord = word;
+      document.querySelectorAll('.bank-btn').forEach(b => b.classList.remove('bg-red-600', 'text-white'));
+      btn.classList.add('bg-red-600', 'text-white');
+    }
+
+    function placeBankWord(i) {
+      if (!selectedBankWord) {
+        showToast('First tap a word in the Word Bank!', '👆');
+        return;
+      }
+      document.getElementById(`blank_${i}`).textContent = selectedBankWord;
+    }
+
+    function checkVocabFill() {
+      let ok = 0;
+      fillSentences.forEach((s, i) => {
+        const b = document.getElementById(`blank_${i}`);
+        if (b.textContent.trim() === s.ans) {
+          ok++;
+          b.className = 'inline-block min-w-[120px] border-b-4 border-green-500 bg-green-100 px-3 py-0.5 rounded-lg text-green-800 font-bold';
+        }
+      });
+      if (ok === 4) {
+        addScore(20, 'vocab_fill', 'Perfect sentences!');
+      } else {
+        showToast(`${ok}/4 correct! Try again.`, '✍️');
+      }
+    }
+
+    function resetVocabFill() {
+      selectedBankWord = null;
+      initVocabFill();
+    }
+
+    function showVocab(wordName) {
+      const v = vocabData.find(x => x.word === wordName);
+      if (!v) return;
+      document.getElementById('vocabModalEmoji').textContent = v.emoji;
+      document.getElementById('vocabModalWord').textContent = v.word;
+      document.getElementById('vocabModalIpa').textContent = v.ipa;
+      document.getElementById('vocabModalDef').textContent = v.def;
+      document.getElementById('vocabModalEx').textContent = `"${v.ex}"`;
+      document.getElementById('vocabModal').classList.remove('hidden');
+    }
+    function closeVocabModal() {
+      document.getElementById('vocabModal').classList.add('hidden');
+    }
+
+    // ==================== STAGE 4: PRE-READING ====================
+    function initPreReading() {
+      const qs = [
+        '1. Maybe a friendly elf helps find Santa.',
+        '2. Maybe Santa went to the beach in summer.',
+        '3. Maybe there is a clue on the sleigh.'
+      ];
+      document.getElementById('preReadingList').innerHTML = qs.map((q, i) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-red-50 p-4 rounded-xl border border-red-200">
+          <span class="font-bold text-gray-800">${q}</span>
+          <div class="flex gap-2">
+            <button onclick="guessTF(${i}, true)" class="btn-festive bg-white border-2 border-green-400 text-green-700 font-display font-bold px-4 py-1 rounded-xl">TRUE</button>
+            <button onclick="guessTF(${i}, false)" class="btn-festive bg-white border-2 border-red-400 text-red-700 font-display font-bold px-4 py-1 rounded-xl">FALSE</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function guessTF(i) {
+      addScore(5, `preread_${i}`, 'Good guess! Now read the story to check!');
+    }
+
+    // ==================== STAGE 5: READING ====================
+    function markReadingDone() {
+      addScore(20, 'reading_done', 'Awesome reading!');
+    }
+
+    // ==================== STAGE 6: POST-READING ====================
+    function initPostReading() {
+      const mcqs = [
+        { q: 'Who is the kid detective in the story?', opts: ['Buddy', 'Maya', 'Rudolph'], ans: 1 },
+        { q: 'What clue did Maya find on the sleigh?', opts: ['A red mitten', 'A carrot', 'A bell'], ans: 0 },
+        { q: 'Where was Santa at the end?', opts: ['In the stable', 'On the sleigh', 'In the chimney'], ans: 2 }
+      ];
+      document.getElementById('postReadingMCQ').innerHTML = mcqs.map((m, i) => `
+        <div class="bg-white p-4 rounded-xl border border-red-200">
+          <p class="font-bold text-gray-800 mb-2">${i + 1}. ${m.q}</p>
+          <div class="flex flex-wrap gap-2">
+            ${m.opts.map((o, oi) => `
+              <button onclick="checkMCQ(${i}, ${oi}, ${m.ans}, this)" class="btn-festive bg-red-50 hover:bg-red-100 border-2 border-red-200 px-4 py-1.5 rounded-xl font-bold text-red-800">
+                ${o}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      resetOrderEvents();
+    }
+
+    function checkMCQ(i, oi, ans, btn) {
+      if (oi === ans) {
+        btn.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+        addScore(10, `mcq_${i}`, 'Correct answer!');
+      } else {
+        showToast('Oops! Check the story again.', '📖');
+      }
+    }
+
+    const eventsCorrectOrder = [
+      { id: 1, text: 'Buddy said Santa was missing.' },
+      { id: 2, text: 'Maya found a red mitten on the sleigh.' },
+      { id: 3, text: 'Maya followed footprints to the roof.' },
+      { id: 4, text: 'Maya helped Santa out of the chimney.' }
+    ];
+    let userOrder = [];
+
+    function resetOrderEvents() {
+      userOrder = [];
+      const shuffled = [...eventsCorrectOrder].sort(() => Math.random() - 0.5);
+      document.getElementById('orderEventsList').innerHTML = shuffled.map(ev => `
+        <button onclick="pickOrderEvent(${ev.id}, this)" class="order-btn w-full text-left flex items-center justify-between bg-red-50 hover:bg-red-100 border-2 border-red-200 p-3.5 rounded-xl font-bold text-gray-800">
+          <span>${ev.text}</span>
+          <span class="order-badge w-8 h-8 rounded-full bg-white border-2 border-red-300 flex items-center justify-center font-display text-red-700">-</span>
+        </button>
+      `).join('');
+    }
+
+    function pickOrderEvent(id, btn) {
+      if (userOrder.includes(id)) return;
+      userOrder.push(id);
+      btn.querySelector('.order-badge').textContent = userOrder.length;
+      btn.classList.add('border-amber-400', 'bg-amber-50');
+    }
+
+    function checkOrderEvents() {
+      if (userOrder.length < 4) {
+        showToast('Please tap all 4 events!', '1️⃣');
+        return;
+      }
+      const isRight = userOrder.every((id, idx) => id === idx + 1);
+      if (isRight) {
+        addScore(20, 'order_events', 'Perfect timeline order!');
+        launchConfetti();
+      } else {
+        showToast('Not quite right—tap Reset Order and try again!', '🔄');
+      }
+    }
+
+    // ==================== STAGE 7: GRAMMAR ====================
+    function initGrammar() {
+      const qWords = ['Who', 'What', 'Where', 'When', 'Why', 'How'];
+
+      // Task 1
+      const t1 = [
+        { s: '___ is wearing a red coat?', ans: 'Who' },
+        { s: '___ is Santa’s sleigh?', ans: 'Where' },
+        { s: '___ is inside the gift box?', ans: 'What' },
+        { s: '___ is Christmas Day?', ans: 'When' }
+      ];
+      document.getElementById('grammarTask1').innerHTML = t1.map((item, i) => `
+        <div class="flex flex-wrap items-center gap-2 bg-white p-3 rounded-xl border border-red-200 font-bold text-gray-800">
+          <select id="gt1_${i}" data-ans="${item.ans}" class="border-2 border-red-300 rounded-lg px-2 py-1 text-red-700 bg-red-50">
+            <option value="">?</option>
+            ${qWords.map(w => `<option value="${w}">${w}</option>`).join('')}
+          </select>
+          <span>${item.s.replace('___', '')}</span>
+        </div>
+      `).join('');
+
+      // Task 2
+      const t2 = [
+        { s: '___ are you smiling, Buddy?', ans: 'Why' },
+        { s: '___ is Rudolph feeling today?', ans: 'How' },
+        { s: '___ lives at the North Pole?', ans: 'Who' }
+      ];
+      document.getElementById('grammarTask2').innerHTML = t2.map((item, i) => `
+        <div class="bg-red-50 p-3 rounded-xl border border-red-200">
+          <p class="font-bold text-gray-800 mb-2">${item.s.replace('___', '<span id="gt2blank_' + i + '" class="underline text-red-700 font-extrabold">____</span>')}</p>
+          <div class="flex flex-wrap gap-2">
+            ${qWords.map(w => `
+              <button onclick="checkGT2(${i}, '${w}', '${item.ans}')" class="px-3 py-1 rounded-lg bg-white border-2 border-red-200 hover:bg-red-600 hover:text-white font-display font-bold text-sm text-red-700 transition">
+                ${w}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      // Task 3: Context Story
+      const storyLines = [
+        { label: 'Detective: "Hello Rudolph! ', after: ' did you see last night?" — Rudolph: "I saw Santa!"', ans: 'Who' },
+        { label: 'Detective: "', after: ' did Santa go?" — Rudolph: "He climbed up the roof!"', ans: 'Where' },
+        { label: 'Detective: "', after: ' did he drop?" — Rudolph: "His cookie jar!"', ans: 'What' },
+        { label: 'Detective: "', after: ' did this happen?" — Rudolph: "At 9 o’clock at night."', ans: 'When' },
+        { label: 'Detective: "', after: ' did he laugh?" — Rudolph: "Because he was stuck!"', ans: 'Why' },
+        { label: 'Detective: "', after: ' is Santa now?" — Rudolph: "He is happy and safe!"', ans: 'How' }
+      ];
+      document.getElementById('grammarStory').innerHTML = storyLines.map((line, i) => `
+        <p>${line.label}
+          <select id="gs_${i}" data-ans="${line.ans}" class="border-2 border-amber-400 bg-amber-50 text-red-800 font-display font-bold rounded-lg px-2 py-0.5">
+            <option value="">(?)</option>
+            ${qWords.map(w => `<option value="${w}">${w}</option>`).join('')}
+          </select>
+          ${line.after}
+        </p>
+      `).join('');
+    }
+
+    function checkGrammarTask1() {
+      let ok = 0;
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`gt1_${i}`);
+        if (el.value === el.dataset.ans) {
+          ok++;
+          el.classList.add('border-green-500', 'bg-green-50');
+        }
+      }
+      if (ok === 4) addScore(15, 'grammar_t1', 'Grammar Task 1 complete!');
+      else showToast(`${ok}/4 correct! Try again.`, '🧩');
+    }
+
+    function checkGT2(i, chosen, ans) {
+      document.getElementById(`gt2blank_${i}`).textContent = chosen;
+      if (chosen === ans) {
+        addScore(5, `gt2_${i}`, `Yes! "${chosen}" is right!`);
+      } else {
+        showToast('Try another question word!', '💡');
+      }
+    }
+
+    function checkGrammarStory() {
+      let ok = 0;
+      for (let i = 0; i < 6; i++) {
+        const el = document.getElementById(`gs_${i}`);
+        if (el.value === el.dataset.ans) {
+          ok++;
+          el.classList.add('border-green-500', 'bg-green-100');
+        }
+      }
+      if (ok === 6) {
+        addScore(30, 'grammar_story', 'Brilliant Rudolph Interview!');
+        launchConfetti();
+      } else {
+        showToast(`${ok}/6 correct! Check the Picture Plate above.`, '🦌');
+      }
+    }
+
+    // ==================== STAGE 8: INTERACTIVE GAME HQ ====================
+    const foundClues = new Set();
+    let lockboxUnlocked = false;
+
+    function addClue(id, label, emoji) {
+      if (foundClues.has(id)) {
+        showToast('You already collected this clue!', emoji);
+        return;
+      }
+      foundClues.add(id);
+      document.getElementById('clueCount').textContent = foundClues.size;
+      const bar = document.getElementById('inventoryBar');
+      if (foundClues.size === 1) bar.innerHTML = '';
+      bar.innerHTML += `<span class="bg-white border-2 border-amber-400 text-red-700 px-3 py-1 rounded-full shadow-sm">${emoji} ${label}</span>`;
+      addScore(15, `clue_${id}`, `Clue collected: ${label}!`);
+    }
+
+    function switchGameTab(tab) {
+      document.querySelectorAll('.game-tab').forEach(b => {
+        b.classList.remove('bg-red-600', 'text-white');
+        if (b.id !== 'tab-solve') b.classList.add('bg-white', 'text-red-700');
+      });
+      const activeBtn = document.getElementById(`tab-${tab}`);
+      if (tab !== 'solve') {
+        activeBtn.classList.remove('bg-white', 'text-red-700');
+        activeBtn.classList.add('bg-red-600', 'text-white');
+      }
+
+      const view = document.getElementById('gameViewport');
+      if (tab === 'workshop') {
+        view.innerHTML = `
+          <div class="text-center space-y-4">
+            <h3 class="font-display font-bold text-2xl text-red-700">🎁 Santa's Workshop</h3>
+            <p class="font-semibold text-gray-600">Tap the glowing item to collect a clue!</p>
+            <div class="grid grid-cols-3 gap-4 max-w-md mx-auto pt-4">
+              <button onclick="showToast('Just a cute teddy bear!', '🧸')" class="text-6xl p-4 bg-red-50 rounded-2xl border-2 border-red-200 hover:scale-105 transition">🧸</button>
+              <button onclick="addClue('mitten', 'Red Mitten', '🧤')" class="text-6xl p-4 bg-amber-50 rounded-2xl border-4 border-amber-400 animate-pulse hover:scale-105 transition">🧤</button>
+              <button onclick="showToast('Only wrapping paper here!', '🎀')" class="text-6xl p-4 bg-red-50 rounded-2xl border-2 border-red-200 hover:scale-105 transition">🎀</button>
+            </div>
+          </div>`;
+      } else if (tab === 'stable') {
+        view.innerHTML = `
+          <div class="text-center space-y-4">
+            <h3 class="font-display font-bold text-2xl text-red-700">🦌 The Reindeer Stable</h3>
+            <p class="font-semibold text-gray-600">Look closely at the snowy floor!</p>
+            <div class="grid grid-cols-3 gap-4 max-w-md mx-auto pt-4">
+              <button onclick="showToast('Yummy carrots for Rudolph!', '🥕')" class="text-6xl p-4 bg-red-50 rounded-2xl border-2 border-red-200 hover:scale-105 transition">🥕</button>
+              <button onclick="showToast('Shiny sleigh bells!', '🔔')" class="text-6xl p-4 bg-red-50 rounded-2xl border-2 border-red-200 hover:scale-105 transition">🔔</button>
+              <button onclick="addClue('crumbs', 'Cookie Crumbs', '🍪')" class="text-6xl p-4 bg-amber-50 rounded-2xl border-4 border-amber-400 animate-pulse hover:scale-105 transition">🍪</button>
+            </div>
+          </div>`;
+      } else if (tab === 'roof') {
+        view.innerHTML = `
+          <div class="text-center space-y-4">
+            <h3 class="font-display font-bold text-2xl text-red-700">❄️ The Snowy Roof</h3>
+            <p class="font-semibold text-gray-600">Follow the tracks on the roof!</p>
+            <div class="grid grid-cols-3 gap-4 max-w-md mx-auto pt-4">
+              <button onclick="addClue('footprint', 'Big Boot Print', '👣')" class="text-6xl p-4 bg-amber-50 rounded-2xl border-4 border-amber-400 animate-pulse hover:scale-105 transition">👣</button>
+              <button onclick="showToast('Brrr! Just a snowman.', '⛄')" class="text-6xl p-4 bg-red-50 rounded-2xl border-2 border-red-200 hover:scale-105 transition">⛄</button>
+              <button onclick="showToast('Pretty twinkling stars!', '⭐')" class="text-6xl p-4 bg-red-50 rounded-2xl border-2 border-red-200 hover:scale-105 transition">⭐</button>
+            </div>
+          </div>`;
+      } else if (tab === 'suspects') {
+        view.innerHTML = `
+          <h3 class="font-display font-bold text-2xl text-red-700 mb-3 text-center">🕵️ Question the Suspects!</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-red-50 p-4 rounded-xl border-2 border-red-200">
+              <div class="font-display font-bold text-lg text-red-700">🧝 Elf Toby</div>
+              <p class="text-sm text-gray-700 italic">"I was painting red trains all evening!"</p>
+            </div>
+            <div class="bg-red-50 p-4 rounded-xl border-2 border-red-200">
+              <div class="font-display font-bold text-lg text-red-700">🦌 Rudolph</div>
+              <p class="text-sm text-gray-700 italic">"I heard Santa laugh near the chimney!"</p>
+            </div>
+            <div class="bg-red-50 p-4 rounded-xl border-2 border-red-200">
+              <div class="font-display font-bold text-lg text-red-700">⛄ Frosty</div>
+              <p class="text-sm text-gray-700 italic">"I saw cookie crumbs leading up the roof!"</p>
+            </div>
+            <div class="bg-red-50 p-4 rounded-xl border-2 border-red-200">
+              <div class="font-display font-bold text-lg text-red-700">🍪 Grumpy Gingerbread</div>
+              <p class="text-sm text-gray-700 italic">"I hid the milk, not Santa! Hmph!"</p>
+            </div>
+          </div>`;
+      } else if (tab === 'decoder') {
+        view.innerHTML = `
+          <div class="text-center max-w-md mx-auto space-y-4">
+            <h3 class="font-display font-bold text-2xl text-red-700">🔐 Secret Note Lockbox</h3>
+            <p class="font-semibold text-gray-700">Unscramble Santa's secret word: <strong class="text-red-600 tracking-widest text-xl">H C I M N E Y</strong></p>
+            <input id="lockboxInput" type="text" placeholder="Type the word..." class="w-full text-center border-2 border-red-300 rounded-xl px-4 py-2 font-display font-bold text-lg uppercase" />
+            <button onclick="checkLockbox()" class="btn-festive bg-red-600 text-white font-display font-bold px-6 py-2.5 rounded-xl">Unlock! 🔓</button>
+            <p id="lockboxMsg" class="font-bold text-green-700">${lockboxUnlocked ? '✅ Note Unlocked: "Meet me on the roof by the CHIMNEY!"' : ''}</p>
+          </div>`;
+      } else if (tab === 'solve') {
+        view.innerHTML = `
+          <div class="text-center max-w-md mx-auto space-y-4">
+            <h3 class="font-display font-bold text-2xl text-red-700">🏆 Final Question: Where is Santa?</h3>
+            <div class="flex flex-col gap-2.5">
+              <button onclick="solveCase('beach')" class="btn-festive bg-red-50 border-2 border-red-200 py-3 rounded-xl font-display font-bold text-red-800">🏖️ At the sunny beach</button>
+              <button onclick="solveCase('chimney')" class="btn-festive bg-amber-100 border-2 border-amber-400 py-3 rounded-xl font-display font-bold text-red-900">🧱 Stuck in the Chimney!</button>
+              <button onclick="solveCase('sleep')" class="btn-festive bg-red-50 border-2 border-red-200 py-3 rounded-xl font-display font-bold text-red-800">😴 Sleeping under the tree</button>
+            </div>
+          </div>`;
+      }
+    }
+
+    function checkLockbox() {
+      const val = document.getElementById('lockboxInput').value.trim().toUpperCase();
+      if (val === 'CHIMNEY') {
+        lockboxUnlocked = true;
+        document.getElementById('lockboxMsg').textContent = '✅ Note Unlocked: "Meet me on the roof by the CHIMNEY!"';
+        addScore(25, 'lockbox', 'Secret lockbox unlocked!');
+        launchConfetti();
+      } else {
+        showToast('Hint: Santa climbs down it on Christmas!', '🧱');
+      }
+    }
+
+    function solveCase(choice) {
+      if (choice === 'chimney') {
+        addScore(40, 'case_solved', 'CASE SOLVED! You saved Christmas!');
+        document.getElementById('certificateWrapper').classList.remove('hidden');
+        launchConfetti();
+      } else {
+        showToast('Not there! Check the roof clues!', '🔍');
+      }
+    }
+
+    // ==================== STAGE 9: WRAP-UP ====================
+    function selectMood(btn, text) {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('border-amber-400', 'bg-amber-100'));
+      btn.classList.add('border-amber-400', 'bg-amber-100');
+      document.getElementById('moodResult').textContent = `Awesome! You felt: ${text}`;
+      addScore(10, 'mood_done', 'Thanks for sharing!');
+    }
+
+    function restartLesson() {
+      score = 0;
+      awarded.clear();
+      foundClues.clear();
+      lockboxUnlocked = false;
+      document.getElementById('scoreDisplay').textContent = '0';
+      document.getElementById('clueCount').textContent = '0';
+      document.getElementById('inventoryBar').innerHTML = '<span>(Search the 3 rooms to collect clues!)</span>';
+      document.getElementById('certificateWrapper').classList.add('hidden');
+      initVocab();
+      initPreReading();
+      initPostReading();
+      initGrammar();
+      switchGameTab('workshop');
+      goToStage(1);
+      showToast('Lesson restarted! Ready for a new mystery?', '🎅');
+    }
+
+    // ==================== INITIALIZE ON LOAD ====================
+    window.onload = function () {
+      createSnowflakes();
+      renderStepper();
+      initRiddles();
+      initVocab();
+      initPreReading();
+      initPostReading();
+      initGrammar();
+      switchGameTab('workshop');
+    };
+  </script>
+</body>
+</html>
